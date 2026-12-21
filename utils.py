@@ -95,7 +95,7 @@ def get_samples_jitted(control_points_homo, control_points_quat, opt_interpolate
         rot_diff = angle_between_rotmat(start_rotmat, end_rotmat)
         pos_num_steps = np.ceil(pos_diff / opt_interpolate_pos_step_size)
         rot_num_steps = np.ceil(rot_diff / opt_interpolate_rot_step_size)
-        num_path_poses = int(max(pos_num_steps, rot_num_steps))
+        num_path_poses = int(max(pos_num_steps, rot_num_steps)) + 1
         num_path_poses = max(num_path_poses, 2)  # at least 2 poses, start and end
         num_samples_per_segment[i] = num_path_poses
     # fill in samples
@@ -393,7 +393,7 @@ def get_linear_interpolation_steps(start_pose, end_pose, pos_step_size, rot_step
         pos_step_size: position step size
         rot_step_size: rotation step size
     Returns:
-        num_path_poses: number of poses to interpolate
+        num_path_poses: number of poses including both endpoints
     """
     if start_pose.shape == (6,) and end_pose.shape == (6,):
         start_pos, start_euler = start_pose[:3], start_pose[3:]
@@ -416,7 +416,7 @@ def get_linear_interpolation_steps(start_pose, end_pose, pos_step_size, rot_step
     rot_diff = angle_between_rotmat(start_rotmat, end_rotmat)
     pos_num_steps = np.ceil(pos_diff / pos_step_size)
     rot_num_steps = np.ceil(rot_diff / rot_step_size)
-    num_path_poses = int(max(pos_num_steps, rot_num_steps))
+    num_path_poses = int(max(pos_num_steps, rot_num_steps)) + 1
     num_path_poses = max(num_path_poses, 2)  # at least start and end poses
     return num_path_poses
 
